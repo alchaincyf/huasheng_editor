@@ -6,6 +6,7 @@
   <title>公众号排版器 - 免费微信公众号排版工具，Markdown一键排版</title>
   <meta name="description" content="免费的微信公众号排版工具：粘贴Markdown或飞书、Notion、Word内容，实时预览20种排版样式，图片粘贴即用，一键复制到公众号编辑器，格式不丢。">
   <link rel="canonical" href="https://editor.huasheng.ai/">
+  <meta name="robots" content="index,follow,max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://editor.huasheng.ai/">
   <meta property="og:title" content="公众号排版器 - 免费微信公众号排版工具">
@@ -1714,6 +1715,75 @@
     .seo-intro__lead { font-size: 16px; }
     .seo-intro__foot { margin-top: 36px; font-size: 13px; }
     .seo-intro a { color: #0066FF; }
+    .scene-badge {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--color-accent);
+      background: rgba(0, 102, 255, 0.08);
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .logo-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: inherit;
+      text-decoration: none;
+    }
+    .header-preset-btn {
+      font-size: 12px;
+      color: var(--color-accent);
+      background: rgba(0, 102, 255, 0.06);
+      border: 1px solid rgba(0, 102, 255, 0.25);
+      padding: 4px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 120ms;
+      white-space: nowrap;
+    }
+    .header-preset-btn:hover {
+      background: var(--color-accent);
+      border-color: var(--color-accent);
+      color: #fff;
+    }
+    .seo-tools-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 10px;
+      list-style: none;
+      padding-left: 0 !important;
+      margin-top: 14px;
+    }
+    .seo-tools-grid li {
+      margin: 0 !important;
+    }
+    .seo-tool-link {
+      display: block;
+      padding: 10px 12px;
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: 8px;
+      text-decoration: none;
+      transition: border-color 120ms, box-shadow 120ms;
+    }
+    .seo-tool-link:hover {
+      border-color: var(--color-accent);
+      box-shadow: 0 2px 8px rgba(0, 102, 255, 0.08);
+    }
+    .seo-tool-link__name {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--color-primary);
+      margin-bottom: 2px;
+    }
+    .seo-tool-link__desc {
+      display: block;
+      font-size: 12px;
+      color: var(--color-secondary);
+      line-height: 1.45;
+    }
   </style>
 </head>
 <body>
@@ -2183,6 +2253,29 @@
       <h3>手机上能用吗？</h3>
       <p>能，页面适配手机和平板。长文排版还是建议在电脑上操作，左右分栏看预览更方便。</p>
 
+      <!-- TOOL-CLUSTER-LINKS:BEGIN -->
+      <h2>常用场景排版工具</h2>
+      <p>针对不同写作工具和公众号高频排版需求，我们准备了对应的专用入口与场景示例，打开即可在线排版并一键复制：</p>
+      <ul class="seo-tools-grid">
+        <li><a class="seo-tool-link" href="/markdown-to-wechat/"><span class="seo-tool-link__name">Markdown转公众号</span><span class="seo-tool-link__desc">免费在线 Markdown 一键转微信公众号排版</span></a></li>
+        <li><a class="seo-tool-link" href="/code-highlight/"><span class="seo-tool-link__name">公众号代码高亮</span><span class="seo-tool-link__desc">多语言代码块窗口样式，保留缩进与横向滚动</span></a></li>
+        <li><a class="seo-tool-link" href="/chatgpt-to-wechat/"><span class="seo-tool-link__name">ChatGPT / DeepSeek 转公众号</span><span class="seo-tool-link__desc">AI 生成的 Markdown 长文一键美化排版</span></a></li>
+        <li><a class="seo-tool-link" href="/feishu-to-wechat/"><span class="seo-tool-link__name">飞书文档转公众号</span><span class="seo-tool-link__desc">智能粘贴自动转 Markdown，无损保留层级格式</span></a></li>
+        <li><a class="seo-tool-link" href="/notion-to-wechat/"><span class="seo-tool-link__name">Notion 文章转公众号</span><span class="seo-tool-link__desc">直接复制 Notion 页面粘贴，告别错乱空行</span></a></li>
+        <li><a class="seo-tool-link" href="/obsidian-to-wechat/"><span class="seo-tool-link__name">Obsidian 笔记转公众号</span><span class="seo-tool-link__desc">直接上传或粘贴 .md 笔记，一键转微信图文</span></a></li>
+        <li><a class="seo-tool-link" href="/wechat-templates/"><span class="seo-tool-link__name">公众号排版模板大全</span><span class="seo-tool-link__desc">20 套免费高颜值公众号主题样式一键切换</span></a></li>
+        <li><a class="seo-tool-link" href="/wechat-math-formula/"><span class="seo-tool-link__name">公众号数学公式排版</span><span class="seo-tool-link__desc">LaTeX 行内与块级公式的微信排版与兼容方案</span></a></li>
+        <li><a class="seo-tool-link" href="/wechat-table/"><span class="seo-tool-link__name">公众号表格排版</span><span class="seo-tool-link__desc">Markdown 表格美化与手机端自适应防溢出</span></a></li>
+        <li><a class="seo-tool-link" href="/wechat-footnote/"><span class="seo-tool-link__name">公众号脚注与外链排版</span><span class="seo-tool-link__desc">解决微信禁用外链问题，参考链接转底部脚注</span></a></li>
+        <li><a class="seo-tool-link" href="/wechat-image-caption/"><span class="seo-tool-link__name">公众号图片居中与图注</span><span class="seo-tool-link__desc">截图直贴压缩、居中图注与多图网格自动排布</span></a></li>
+        <li><a class="seo-tool-link" href="/wechat-dark-mode/"><span class="seo-tool-link__name">公众号深色模式适配</span><span class="seo-tool-link__desc">避免暗黑模式下文字反白看不清的配色与排版</span></a></li>
+        <li><a class="seo-tool-link" href="/xiaohongshu-formatter/"><span class="seo-tool-link__name">小红书文案格式化</span><span class="seo-tool-link__desc">图文文案 emoji 分段、留白节奏与重点整理</span></a></li>
+        <li><a class="seo-tool-link" href="/zhihu-to-wechat/"><span class="seo-tool-link__name">知乎文章转公众号</span><span class="seo-tool-link__desc">知乎长文与回答一键粘贴转微信图文排版</span></a></li>
+        <li><a class="seo-tool-link" href="/wechat-quote-style/"><span class="seo-tool-link__name">公众号引用块与金句卡片</span><span class="seo-tool-link__desc">多风格引言竖条与金句高亮卡片一键套用</span></a></li>
+        <li><a class="seo-tool-link" href="/wechat-heading-style/"><span class="seo-tool-link__name">公众号多级标题样式</span><span class="seo-tool-link__desc">H1-H4 标题层级、编号规范与视觉统一排版</span></a></li>
+      </ul>
+      <!-- TOOL-CLUSTER-LINKS:END -->
+
       <p class="seo-intro__foot">由<a href="https://www.huasheng.ai/">花生</a>开发，源码开放在<a href="https://github.com/alchaincyf/huasheng_editor" rel="noopener">GitHub</a>。</p>
     </div>
   </section>
@@ -2192,6 +2285,6 @@
        window.markdownit 和 Vue，届时还没定义会直接报错。defer 后四个脚本
        仍按文档顺序在 DOMContentLoaded 前依次执行，顺序跟原来一致。 -->
   <script src="styles.js?v=2" defer></script>
-  <script src="app.js?v=2" defer></script>
+  <script src="app.js?v=3" defer></script>
 </body>
 </html>

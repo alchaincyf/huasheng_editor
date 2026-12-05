@@ -568,6 +568,7 @@ const editorApp = createApp({
       markdownInput: shellValue,
       renderedContent: '',
       currentStyle: 'wechat-default',
+      hasScenePreset: typeof window.__EDITOR_PRESET_MD__ === 'string' && window.__EDITOR_PRESET_MD__.trim().length > 0,
       copySuccess: false,
       starredStyles: [],
       includeGif: true,  // 复制时是否包含 GIF（默认包含；关闭则替换为占位提示）
@@ -817,6 +818,8 @@ const editorApp = createApp({
         const savedStyle = localStorage.getItem('currentStyle');
         if (savedStyle && STYLES[savedStyle]) {
           this.currentStyle = savedStyle;
+        } else if (window.__EDITOR_PRESET_STYLE__ && STYLES[window.__EDITOR_PRESET_STYLE__]) {
+          this.currentStyle = window.__EDITOR_PRESET_STYLE__;
         }
 
         // 如果用户在 Vue 挂载前已经往静态外壳 textarea 里打了字（data() 里已经
@@ -955,8 +958,45 @@ const editorApp = createApp({
       }
     },
 
+    // 加载当前场景预设示例（自动保护已有草稿到历史记录）
+    loadScenePreset() {
+      if (typeof window.__EDITOR_PRESET_MD__ !== 'string' || !window.__EDITOR_PRESET_MD__.trim()) {
+        return;
+      }
+      const current = (this.markdownInput || '').trim();
+      const preset = window.__EDITOR_PRESET_MD__.trim();
+      let archived = false;
+      if (current && current !== preset) {
+        const now = Date.now();
+        const title = this.extractTitle ? this.extractTitle(this.markdownInput) : '加载示例前的草稿';
+        this.articleHistory.unshift({
+          id: `article-${now}-${Math.random().toString(36).substring(2, 8)}`,
+          title: title,
+          content: this.markdownInput,
+          style: this.currentStyle,
+          createdAt: now,
+          updatedAt: now
+        });
+        if (this.articleHistory.length > 20) {
+          this.articleHistory = this.articleHistory.slice(0, 20);
+        }
+        this.saveArticleHistory();
+        archived = true;
+      }
+      this.currentArticleId = null;
+      this.markdownInput = window.__EDITOR_PRESET_MD__;
+      if (window.__EDITOR_PRESET_STYLE__ && STYLES[window.__EDITOR_PRESET_STYLE__]) {
+        this.currentStyle = window.__EDITOR_PRESET_STYLE__;
+      }
+      this.showToast(archived ? '已加载本场景示例（原草稿已存入历史记录）' : '已加载本场景示例', 'success');
+    },
+
     // 加载默认示例文章
     loadDefaultExample() {
+      if (typeof window.__EDITOR_PRESET_MD__ === 'string' && window.__EDITOR_PRESET_MD__.trim()) {
+        this.markdownInput = window.__EDITOR_PRESET_MD__;
+        return;
+      }
       this.markdownInput = `![](https://images.unsplash.com/photo-1499951360447-b19be8fe80f5?w=1200&h=400&fit=crop)
 
 # 公众号 Markdown 编辑器
