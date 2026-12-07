@@ -250,6 +250,22 @@
       color: #fff;
     }
 
+    .header-sponsor {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .sponsor-tag {
+      font-size: 10px;
+      line-height: 1;
+      padding: 2px 4px;
+      border-radius: 4px;
+      color: var(--color-secondary);
+      background: var(--color-bg);
+      border: 1px solid var(--color-border);
+    }
+
     /* 样式选择区 - 横向滚动 */
     .styles-section {
       grid-column: 1 / -1;
@@ -1781,11 +1797,8 @@
         <nav class="header-links">
           <button v-if="hasScenePreset" type="button" class="header-preset-btn" @click="loadScenePreset" title="载入当前场景示例（原草稿自动存入历史记录）">加载本场景示例</button>
           <a class="header-link" href="/">全部工具</a>
-          <!-- 宣传链接已暂时注释关闭；需恢复时取消下方注释即可 -->
-          <!--
-          <a class="header-link" href="https://www.bookai.top" target="_blank" rel="noopener noreferrer">BookAI 主站</a>
-          <a class="header-link primary" href="https://nf.video/o9jj0s" target="_blank" rel="noopener noreferrer">AI产品购买</a>
-          -->
+          <!-- 推广位：只留一个文字链接并标明「推广」；右下浮窗保持关闭 -->
+          <a class="header-link header-sponsor" href="https://nf.video/bxMGFi" target="_blank" rel="sponsored noopener noreferrer" title="推广链接：通过它下单，本站会拿到佣金">AI 会员开通<span class="sponsor-tag">推广</span></a>
         </nav>
         <a href="https://github.com/alchaincyf/huasheng_editor"
            target="_blank"
