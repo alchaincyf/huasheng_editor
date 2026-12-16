@@ -1433,7 +1433,8 @@ def render_tool_page(tool: dict, tools_by_slug: dict[str, dict], style_block: st
   </section>
 
   <script src="../styles.js?v=2" defer></script>
-  <script src="../app.js?v=3" defer></script>
+  <script src="../retention.js?v=1" defer></script>
+  <script src="../app.js?v=4" defer></script>
 </body>
 </html>
 """

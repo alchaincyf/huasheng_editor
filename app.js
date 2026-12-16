@@ -556,6 +556,8 @@ function withTimeout(promise, ms, message = '操作超时') {
 }
 
 const editorApp = createApp({
+  // 本地图片导入、我的样式：见 retention.js（没加载到时退化为原行为）
+  mixins: [window.EditorLocalImages, window.EditorMyStyles].filter(Boolean),
   data() {
     // 静态外壳接管：Vue 挂载时会把 #app 容器现有的子节点（原生 textarea）
     // 整体替换掉，所以内容必须在这里——替换真正发生之前——读出来塞进初始数据。
@@ -871,8 +873,10 @@ const editorApp = createApp({
     // 保存用户偏好设置
     saveUserPreferences() {
       try {
-        // 保存当前样式
-        localStorage.setItem('currentStyle', this.currentStyle);
+        // 保存当前样式（「调整中」的临时样式不记，刷新后回到原来的样式）
+        if (this.currentStyle !== 'my-draft') {
+          localStorage.setItem('currentStyle', this.currentStyle);
+        }
 
         // 保存当前内容
         localStorage.setItem('markdownInput', this.markdownInput);
@@ -1090,6 +1094,7 @@ const markdown = \`![图片](img://\${imageId})\`;
       if (!this.markdownInput.trim()) {
         this.renderedContent = '';
         this.hasGif = false;
+        if (this.localImages) this.localImages = [];
         return;
       }
 
@@ -1104,6 +1109,11 @@ const markdown = \`![图片](img://\${imageId})\`;
 
       // 渲染
       let html = this.md.render(processedContent);
+
+      // 本地相对路径的图片换成「拖图到这里」的占位框，不再让浏览器去请求必然 404 的地址
+      if (this.applyLocalImagePlaceholders) {
+        html = this.applyLocalImagePlaceholders(html);
+      }
 
       // 处理 img:// 协议（从 IndexedDB 加载图片）
       html = await this.processImageProtocol(html);
@@ -1865,6 +1875,9 @@ const markdown = \`![图片](img://\${imageId})\`;
         const parser = new DOMParser();
         doc = parser.parseFromString(this.renderedContent, 'text/html');
 
+        // 还没导入的本地图片占位框不进公众号
+        const skippedLocal = this.stripLocalPlaceholders ? this.stripLocalPlaceholders(doc) : 0;
+
         // 将图片网格转换为 table 布局（公众号兼容）
         this.convertGridToTable(doc);
 
@@ -2034,11 +2047,19 @@ const markdown = \`![图片](img://\${imageId})\`;
           await navigator.clipboard.write([clipboardItem]);
 
           this.copySuccess = true;
-          this.showToast('复制成功', 'success');
+          if (skippedLocal) {
+            this.showToast(`复制成功，${skippedLocal} 张没导入的本地图片已略过`, 'warning');
+          } else {
+            this.showToast('复制成功', 'success');
+          }
 
           // 自动保存到历史记录
           this.saveToHistory();
           this.trackCopy('wechat');
+          // 历史记录的提示会盖掉上面那条，略过本地图片的提醒放在它之后
+          if (skippedLocal) {
+            setTimeout(() => this.showToast(`复制成功，${skippedLocal} 张没导入的本地图片已略过`, 'warning'), 50);
+          }
 
           setTimeout(() => {
             this.copySuccess = false;
@@ -2071,6 +2092,7 @@ const markdown = \`![图片](img://\${imageId})\`;
         const parser = new DOMParser();
         const doc = parser.parseFromString(this.renderedContent, 'text/html');
 
+        if (this.stripLocalPlaceholders) this.stripLocalPlaceholders(doc);
         this.sanitizeForXArticles(doc);
 
         const html = doc.body.innerHTML;

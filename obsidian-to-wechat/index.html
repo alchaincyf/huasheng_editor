@@ -946,6 +946,132 @@
       background: #D32F2F;
     }
 
+    .toast.warning {
+      background: #A15C07;
+    }
+
+    /* ===== 本地图片提示条（retention.js） ===== */
+    .local-img-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 16px;
+      flex-wrap: wrap;
+      padding: 10px var(--space-lg, 24px);
+      background: #FFF6E8;
+      border-bottom: 1px solid #F6D9AE;
+      color: #6E4510;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+    .local-img-banner b { color: #3D2606; font-weight: 600; }
+    .local-img-banner__text { flex: 1 1 280px; min-width: 0; }
+    .local-img-banner__actions { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+    .local-img-btn {
+      appearance: none;
+      border: 0;
+      border-radius: 6px;
+      background: var(--color-accent);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 7px 14px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .local-img-btn:hover { background: #0052CC; }
+    .local-img-btn:disabled, .local-img-link:disabled { opacity: .55; cursor: wait; }
+    .local-img-btn:focus-visible, .local-img-link:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+    .local-img-link {
+      appearance: none;
+      border: 0;
+      background: none;
+      color: #8A5A1C;
+      font-size: 13px;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      cursor: pointer;
+      padding: 0;
+      white-space: nowrap;
+    }
+    .preview-container .local-img-missing { transition: background-color 120ms, border-color 120ms; }
+    .preview-container .local-img-missing[data-local-file="1"]:hover { background-color: #FFF1DC !important; }
+    .preview-container .local-img-missing.is-drop { background-color: #EAF2FF !important; border-color: var(--color-accent) !important; color: #0B4FC0 !important; }
+
+    /* ===== 我的样式（retention.js） ===== */
+    .style-card--mine { border-color: var(--color-primary); font-weight: 600; }
+    .style-card--tune {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border-style: dashed;
+      color: var(--color-secondary);
+    }
+    .style-card--tune:hover { color: var(--color-primary); }
+    .style-card--tune.active { border-style: solid; color: var(--color-primary); background: var(--color-light-border); }
+    .style-tuner {
+      position: fixed;
+      top: 150px;
+      left: max(24px, env(safe-area-inset-left, 0px));
+      width: 340px;
+      max-width: calc(100vw - 32px);
+      z-index: 980;
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: 12px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
+      padding: 16px 18px 14px;
+      font-size: 13px;
+      color: var(--color-primary);
+      animation: tunerIn 140ms ease-out;
+    }
+    @keyframes tunerIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+    @media (prefers-reduced-motion: reduce) { .style-tuner { animation: none; } }
+    .style-tuner__head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 14px; }
+    .style-tuner__title { font-size: 14px; font-weight: 600; }
+    .style-tuner__sub { font-size: 12px; color: var(--color-tertiary); margin-top: 2px; }
+    .style-tuner__x { appearance: none; border: 0; background: none; font-size: 20px; line-height: 1; color: var(--color-tertiary); cursor: pointer; padding: 0 2px; }
+    .style-tuner__x:hover { color: var(--color-primary); }
+    .style-tuner__row { display: grid; grid-template-columns: 40px minmax(0, 1fr); align-items: center; gap: 10px; margin-bottom: 12px; }
+    .style-tuner__label { color: var(--color-secondary); font-size: 12.5px; }
+    .style-tuner__swatches { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+    .tuner-swatch {
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 2px solid var(--color-surface);
+      box-shadow: 0 0 0 1px var(--color-border);
+      cursor: pointer;
+      padding: 0;
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      color: var(--color-secondary);
+    }
+    .tuner-swatch.on { box-shadow: 0 0 0 2px var(--color-primary); }
+    .tuner-swatch:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+    .tuner-swatch--custom { background: conic-gradient(#f44336, #ffeb3b, #4caf50, #00bcd4, #3f51b5, #e91e63, #f44336); overflow: hidden; }
+    .tuner-swatch--custom input { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%; border: 0; padding: 0; }
+    .tuner-seg { justify-self: start; display: inline-flex; border: 1px solid var(--color-border); border-radius: 6px; overflow: hidden; }
+    .tuner-seg button { appearance: none; border: 0; background: var(--color-surface); padding: 4px 12px; font-size: 12.5px; cursor: pointer; color: var(--color-primary); border-left: 1px solid var(--color-border); }
+    .tuner-seg button:first-child { border-left: 0; }
+    .tuner-seg button.on { background: var(--color-primary); color: var(--color-surface); }
+    .tuner-seg button:focus-visible { outline: 2px solid var(--color-accent); outline-offset: -2px; }
+    .tuner-name { width: 100%; min-width: 0; border: 1px solid var(--color-border); border-radius: 6px; padding: 5px 8px; font-size: 13px; font-family: inherit; }
+    .tuner-name:focus { outline: none; border-color: var(--color-accent); }
+    .style-tuner__foot { display: flex; align-items: center; gap: 8px; margin-top: 4px; padding-top: 12px; border-top: 1px solid var(--color-light-border); }
+    .tuner-btn { appearance: none; border: 1px solid var(--color-border); background: var(--color-surface); border-radius: 6px; padding: 6px 12px; font-size: 12.5px; cursor: pointer; }
+    .tuner-btn--primary { background: var(--color-primary); color: var(--color-surface); border-color: var(--color-primary); }
+    .tuner-btn:hover { opacity: .85; }
+    .tuner-link { appearance: none; border: 0; background: none; font-size: 12.5px; cursor: pointer; padding: 0; text-decoration: underline; text-underline-offset: 3px; }
+    .tuner-link--danger { color: #C62828; }
+    @media (max-width: 768px) {
+      .style-tuner { top: auto; bottom: 12px; right: 12px; left: 12px; width: auto; max-width: none; }
+    }
+
     /* 右下角浮动广告 */
     .floating-ad {
       position: fixed;
@@ -1797,6 +1923,7 @@
         <nav class="header-links">
           <button v-if="hasScenePreset" type="button" class="header-preset-btn" @click="loadScenePreset" title="载入当前场景示例（原草稿自动存入历史记录）">加载本场景示例</button>
           <a class="header-link" href="/">全部工具</a>
+          <a class="header-link" href="/en/" title="English Markdown &amp; AI Formatter">EN</a>
           <!-- 推广位：只留一个文字链接并标明「推广」；右下浮窗保持关闭 -->
           <a class="header-link header-sponsor" href="https://nf.video/bxMGFi" target="_blank" rel="sponsored noopener noreferrer" title="推广链接：通过它下单，本站会拿到佣金">AI 会员开通<span class="sponsor-tag">推广</span></a>
         </nav>
@@ -1818,6 +1945,21 @@
         <div class="styles-label">选择样式</div>
         <div class="styles-scroll-wrapper">
           <div class="styles-list">
+            <!-- 我的样式（retention.js）：排在最前 -->
+            <template v-if="myStyles && myStyles.length > 0">
+              <div
+                v-for="cfg in myStyles"
+                :key="'my-' + cfg.key"
+                class="style-card style-card--mine"
+                :class="{ active: currentStyle === cfg.key || (tuner.open && tuner.editingKey === cfg.key) }"
+                @click="tuner.open ? closeTuner(false) : null; currentStyle = cfg.key"
+                :title="'基于「' + getStyleName(cfg.base) + '」调整'"
+              >
+                {{ cfg.name }}
+              </div>
+              <div style="width: 1px; height: 20px; background: var(--color-light-border); margin: 0 4px;"></div>
+            </template>
+
             <!-- 收藏的样式 -->
             <template v-if="starredStyles.length > 0">
               <div
@@ -1832,9 +1974,9 @@
               <div style="width: 1px; height: 20px; background: var(--color-light-border); margin: 0 4px;"></div>
             </template>
 
-            <!-- 所有样式，添加推荐标识 -->
+            <!-- 所有内置样式，添加推荐标识 -->
             <div
-              v-for="(style, key) in STYLES"
+              v-for="key in (builtInStyleKeys || Object.keys(STYLES))"
               :key="key"
               class="style-card"
               :class="{
@@ -1842,14 +1984,79 @@
                 starred: isStyleStarred(key),
                 recommended: isRecommended(key)
               }"
-              @click="currentStyle = key"
+              @click="tuner && tuner.open ? closeTuner(false) : null; currentStyle = key"
             >
-              {{ style.name }}
+              {{ STYLES[key].name }}
+            </div>
+
+            <!-- 调整当前样式 → 我的样式 -->
+            <div
+              v-if="tuner"
+              class="style-card style-card--tune"
+              :class="{ active: tuner.open }"
+              @click="tuner.open ? closeTuner(false) : openTuner()"
+              title="改主色、去背景、调字号和行距，存成自己的样式"
+            >
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg>
+              {{ tuner.open ? '收起调整' : (STYLES[currentStyle] && STYLES[currentStyle].custom ? '调整这个样式' : '调整当前样式') }}
             </div>
           </div>
         </div>
       </div>
     </section>
+
+    <!-- 我的样式：调整浮层（retention.js） -->
+    <div v-if="tuner && tuner.open" class="style-tuner" role="dialog" aria-label="调整样式">
+      <div class="style-tuner__head">
+        <div>
+          <div class="style-tuner__title">{{ tuner.editingKey ? '调整「' + tuner.name + '」' : '在「' + tunerBaseName + '」上调整' }}</div>
+          <div class="style-tuner__sub">右边预览实时变化，满意了存成自己的样式</div>
+        </div>
+        <button class="style-tuner__x" @click="closeTuner(false)" aria-label="关闭">×</button>
+      </div>
+      <div class="style-tuner__row">
+        <span class="style-tuner__label">主色</span>
+        <div class="style-tuner__swatches">
+          <button class="tuner-swatch tuner-swatch--orig" :class="{ on: !tuner.accent }" @click="setTuner('accent', null)" :title="'原色'" :style="{ background: tunerOriginalAccent || '#fff' }"><span v-if="!tunerOriginalAccent">原</span></button>
+          <button v-for="c in tunerSwatches" :key="c" class="tuner-swatch" :class="{ on: tuner.accent === c }" :style="{ background: c }" @click="setTuner('accent', c)" :title="c"></button>
+          <label class="tuner-swatch tuner-swatch--custom" :class="{ on: tuner.accent && !tunerPresetAccents.includes(tuner.accent) }" title="自选颜色">
+            <input type="color" :value="tuner.accent || tunerOriginalAccent || '#3498db'" @input="setTuner('accent', $event.target.value)">
+          </label>
+        </div>
+      </div>
+      <div class="style-tuner__row">
+        <span class="style-tuner__label">背景</span>
+        <div class="tuner-seg">
+          <button :class="{ on: tuner.bg !== 'none' }" @click="setTuner('bg', 'keep')">保留</button>
+          <button :class="{ on: tuner.bg === 'none' }" @click="setTuner('bg', 'none')">去掉</button>
+        </div>
+      </div>
+      <div class="style-tuner__row">
+        <span class="style-tuner__label">字号</span>
+        <div class="tuner-seg">
+          <button :class="{ on: !tuner.fontSize }" @click="setTuner('fontSize', null)">原样</button>
+          <button v-for="n in [15, 16, 17]" :key="n" :class="{ on: tuner.fontSize === n }" @click="setTuner('fontSize', n)">{{ n }}</button>
+        </div>
+      </div>
+      <div class="style-tuner__row">
+        <span class="style-tuner__label">行距</span>
+        <div class="tuner-seg">
+          <button :class="{ on: tuner.lineHeight === 'tight' }" @click="setTuner('lineHeight', 'tight')">紧</button>
+          <button :class="{ on: !tuner.lineHeight }" @click="setTuner('lineHeight', null)">原样</button>
+          <button :class="{ on: tuner.lineHeight === 'loose' }" @click="setTuner('lineHeight', 'loose')">松</button>
+        </div>
+      </div>
+      <div class="style-tuner__row">
+        <label class="style-tuner__label" for="tuner-name">名字</label>
+        <input id="tuner-name" class="tuner-name" v-model="tuner.name" maxlength="16" @keydown.enter="closeTuner(true)">
+      </div>
+      <div class="style-tuner__foot">
+        <button v-if="tuner.editingKey" class="tuner-link tuner-link--danger" @click="deleteMyStyle">删除</button>
+        <span style="flex: 1"></span>
+        <button class="tuner-btn" @click="resetTuner">还原</button>
+        <button class="tuner-btn tuner-btn--primary" @click="closeTuner(true)">{{ tuner.editingKey ? '保存修改' : '存为我的样式' }}</button>
+      </div>
+    </div>
 
     <!-- 主内容区 -->
     <div class="main-content">
@@ -2024,6 +2231,24 @@
               {{ copySuccess ? '✓ 已复制' : '复制到公众号' }}
             </button>
           </div>
+        </div>
+
+        <!-- 本地图片：提示条（retention.js） -->
+        <div v-if="localImages && localImages.length" class="local-img-banner" :class="{ 'is-only-text': !localImageFileCount }">
+          <div class="local-img-banner__text">
+            <template v-if="localImageFileCount">
+              <b>{{ localImageFileCount }} 张本地图片还没导入。</b>排版器读不到你电脑上的文件，选一下图片所在的文件夹，会按文件名自动对上。<span v-if="localPlaceholderCount">另有 {{ localPlaceholderCount }} 处图片占位文字。</span>
+            </template>
+            <template v-else>
+              <b>{{ localPlaceholderCount }} 处图片占位文字。</b>它们不是图片文件，复制到公众号时会略过，可以在左边删掉或换成真图。
+            </template>
+          </div>
+          <div v-if="localImageFileCount" class="local-img-banner__actions">
+            <button class="local-img-btn" :disabled="localImageBusy" @click="pickLocalFolder">{{ localImageBusy ? '正在导入…' : '选择图片文件夹' }}</button>
+            <button class="local-img-link" :disabled="localImageBusy" @click="pickLocalFiles">或选几张图片</button>
+          </div>
+          <input ref="localFolderInput" type="file" webkitdirectory directory multiple hidden @change="onLocalFolderPicked">
+          <input ref="localFilesInput" type="file" accept="image/*" multiple hidden @change="onLocalFilesPicked">
         </div>
 
         <!-- 公众号预览模式 -->
@@ -2262,6 +2487,7 @@
   </section>
 
   <script src="../styles.js?v=2" defer></script>
-  <script src="../app.js?v=3" defer></script>
+  <script src="../retention.js?v=1" defer></script>
+  <script src="../app.js?v=4" defer></script>
 </body>
 </html>

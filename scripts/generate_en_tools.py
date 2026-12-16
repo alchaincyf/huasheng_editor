@@ -957,7 +957,8 @@ def render_en_page(tool: dict, tools_by_path: dict[str, dict], style_block: str,
   </section>
 
   <script src="/styles.js?v=2" defer></script>
-  <script src="/app.js?v=3" defer></script>
+  <script src="/retention.js?v=1" defer></script>
+  <script src="/app.js?v=4" defer></script>
 </body>
 </html>
 """
